@@ -36,6 +36,8 @@
 // State.
 #include "r_state.h"
 
+#ifndef USE_LIBQ	// (p_maputl_libq.cpp)
+
 //
 // P_AproxDistance
 // Gives an estimation of distance (not exact)
@@ -95,6 +97,7 @@ P_PointOnLineSide
     return 1;			// back side
 }
 
+#endif
 
 
 //
@@ -149,6 +152,8 @@ P_BoxOnLineSide
 }
 
 
+#ifndef USE_LIBQ	// (p_maputl_libq.cpp)
+
 //
 // P_PointOnDivlineSide
 // Returns 0 or 1.
@@ -198,6 +203,7 @@ P_PointOnDivlineSide
     return 1;			// back side
 }
 
+#endif
 
 
 //
@@ -215,6 +221,8 @@ P_MakeDivline
 }
 
 
+
+#ifndef USE_LIBQ	// (p_maputl_libq.cpp)
 
 //
 // P_InterceptVector
@@ -279,6 +287,8 @@ P_InterceptVector
     return frac*FRACUNIT;
 #endif
 }
+
+#endif
 
 
 //

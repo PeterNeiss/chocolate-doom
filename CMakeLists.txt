@@ -33,6 +33,32 @@ endif()
 option(CMAKE_FIND_PACKAGE_PREFER_CONFIG
        "Lookup package config files before using find modules" On)
 
+option(ENABLE_LIBQ "Fixed point and map geometry on libq (C++26, GCC 16)" Off)
+set(M_FIXED m_fixed.c)
+if(ENABLE_LIBQ)
+    enable_language(CXX)
+    include(FetchContent)
+    FetchContent_Declare(
+        libq
+        GIT_REPOSITORY https://github.com/PeterNeiss/libq.git
+        GIT_TAG v0.15.0
+        GIT_SHALLOW ON
+    )
+    set(LIBQ_BUILD_TESTS OFF)
+    set(LIBQ_BUILD_EXAMPLES OFF)
+    FetchContent_MakeAvailable(libq)
+    include_directories("${libq_SOURCE_DIR}/include")
+    # (For the C++ files alone: the targets are C otherwise.)
+    set(LIBQ_OPTIONS "-std=c++26;-freflection")
+    set(M_FIXED m_fixed_libq.cpp)
+    set(P_MAPUTL_LIBQ p_maputl_libq.cpp)
+    add_compile_definitions(USE_LIBQ)
+endif()
+option(STATE_TRACE "Write a hash of the state per tic to the file $STATE_TRACE names" Off)
+if(STATE_TRACE)
+    add_compile_definitions(STATE_TRACE)
+endif()
+
 option(ENABLE_SDL2_NET "Enable SDL2_net" On)
 option(ENABLE_SDL2_MIXER "Enable SDL2_mixer" On)
 

@@ -1,3 +1,7 @@
+if(ENABLE_LIBQ)
+    set_source_files_properties(m_fixed_libq.cpp PROPERTIES COMPILE_OPTIONS "${LIBQ_OPTIONS}")
+endif()
+
 foreach(SUBDIR doom heretic hexen strife setup)
     add_subdirectory("${SUBDIR}")
 endforeach()
@@ -94,7 +98,7 @@ set(GAME_SOURCE_FILES
     m_cheat.c           m_cheat.h
     m_config.c          m_config.h
     m_controls.c        m_controls.h
-    m_fixed.c           m_fixed.h
+    ${M_FIXED}          m_fixed.h
     net_client.c        net_client.h
     net_common.c        net_common.h
     net_dedicated.c     net_dedicated.h

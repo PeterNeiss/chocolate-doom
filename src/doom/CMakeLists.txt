@@ -1,3 +1,7 @@
+if(ENABLE_LIBQ)
+    set_source_files_properties(p_maputl_libq.cpp PROPERTIES COMPILE_OPTIONS "${LIBQ_OPTIONS}")
+endif()
+
 add_library(doom STATIC
             am_map.c        am_map.h
             deh_ammo.c
@@ -37,7 +41,7 @@ add_library(doom STATIC
             p_lights.c
                             p_local.h
             p_map.c
-            p_maputl.c
+            p_maputl.c      ${P_MAPUTL_LIBQ}
             p_mobj.c        p_mobj.h
             p_plats.c
             p_pspr.c        p_pspr.h

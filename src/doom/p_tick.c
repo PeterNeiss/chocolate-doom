@@ -118,6 +118,55 @@ void P_RunThinkers (void)
 
 
 
+#ifdef STATE_TRACE
+//
+// P_TraceState
+// Writes one line per tic to the file $STATE_TRACE names: the tic and a hash of
+// every map object's place, movement and health and of the random index, then a
+// hash of the picture drawn last. Two builds that play a demo alike write the
+// same lines (but the melt between two levels depends on the clock).
+//
+#include <stdio.h>
+#include <stdlib.h>
+
+#include "i_video.h"
+
+extern int prndindex;
+
+static void P_TraceState (void)
+{
+    static FILE*	file;
+    thinker_t*		th;
+    uint64_t		hash = 14695981039346656037u;
+    int			i;
+
+#define ADD(value) (hash = (hash ^ (uint32_t)(value)) * 1099511628211u)
+    if (file == NULL)
+    {
+	const char* name = getenv("STATE_TRACE");
+	file = fopen(name != NULL ? name : "/dev/null", "w");
+	if (file == NULL)
+	    return;
+    }
+    for (th = thinkercap.next ; th != &thinkercap ; th = th->next)
+	if (th->function.acp1 == (actionf_p1)P_MobjThinker)
+	{
+	    mobj_t* mo = (mobj_t *)th;
+	    ADD(mo->x); ADD(mo->y); ADD(mo->z); ADD(mo->angle);
+	    ADD(mo->momx); ADD(mo->momy); ADD(mo->momz);
+	    ADD(mo->floorz); ADD(mo->ceilingz); ADD(mo->health); ADD(mo->type);
+	}
+    ADD(prndindex);
+    fprintf(file, "%d %d %d %016llx", gameepisode, gamemap, leveltime,
+	    (unsigned long long)hash);
+    hash = 14695981039346656037u;
+    for (i=0 ; i<SCREENWIDTH*SCREENHEIGHT ; i++)
+	ADD(I_VideoBuffer[i]);
+    fprintf(file, " %016llx\n", (unsigned long long)hash);
+#undef ADD
+}
+#endif
+
 //
 // P_Ticker
 //
@@ -150,4 +199,7 @@ void P_Ticker (void)
 
     // for par times
     leveltime++;	
+#ifdef STATE_TRACE
+    P_TraceState ();
+#endif
 }
