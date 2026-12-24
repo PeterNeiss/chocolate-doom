@@ -13,17 +13,11 @@ namespace fixed
 {
     using namespace q::literals;
 
+    // Its raw is the count of 1/65536 that a fixed_t holds.
     using number = q::id<"[-32768..32768) 1/65536 wrap|round_floor">;
 
-    // A fixed_t holds the count of 1/65536.
-    constexpr number read (std::int32_t raw)
-    {
-	return number{q::id<"[-2147483648..2147483647]">{raw} / 65536_q};
-    }
-    constexpr std::int32_t write (number x)
-    {
-	return (x * 65536_q).to<std::int32_t>();
-    }
+    constexpr number read (std::int32_t raw) { return number::from_raw (raw, q::unsafe); }
+    constexpr std::int32_t write (number x) { return x.raw (); }
 }
 
 #endif

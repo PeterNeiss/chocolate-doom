@@ -30,10 +30,12 @@ const area left = mul<area>(coarse{on.dy}, coarse{dx});
 - **Random values.** 100 million of them give the same results as the C code, the
   overflows and `abs (INT_MIN)` included. `FixedDiv (INT_MIN, 0)` divides by zero
   in the C code; here it is the smallest number.
-- **Speed.** `FixedMul` takes 1.4 ns (C: 0.6), `P_PointOnDivlineSide` 4.8 ns
-  (3.8). `FixedDiv` takes 75 ns (1.8): libq 0.15.0 has no fast path for it.
+- **Speed.** `FixedMul` takes 1.3 ns (C: 0.6), `FixedDiv` 2.0 ns (1.9) and
+  `P_PointOnDivlineSide` 3.1 ns (4.0).
 
 ## Build and compare
+
+It needs a libq newer than 0.15.0; `CMakeLists.txt` names the commit.
 
 GCC 16, CMake and SDL2:
 

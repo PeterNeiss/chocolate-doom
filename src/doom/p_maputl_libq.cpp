@@ -33,11 +33,11 @@ namespace
 
     constexpr length read (std::int32_t raw)
     {
-	return length{id<"[-2147483648..2147483647]">{raw} / 65536_q * map_unit};
+	return length::rep::from_raw (raw, q::unsafe) * map_unit;
     }
     constexpr std::int32_t write (length x)
     {
-	return (x.numerical_value_in (map_unit) * 65536_q).to<std::int32_t>();
+	return x.numerical_value_in (map_unit).raw ();
     }
 
     struct point
@@ -125,10 +125,7 @@ fixed_t P_InterceptVector (divline_t* v2, divline_t* v1)
 
     const length dx{read (v1->x) - read (v2->x)}, dy{read (v2->y) - read (v1->y)};
     const fine_area num{mul<fine_area>(coarse{dx}, dy1) + mul<fine_area>(coarse{dy}, dx1)};
-    const auto raw = [](fine_area a) {
-	return (a.numerical_value_in (square (map_unit)) * 256_q).to<std::int32_t>();
-    };
-
-    return FixedDiv (raw (num), raw (den));
+    return FixedDiv (num.numerical_value_in (square (map_unit)).raw (),
+		     den.numerical_value_in (square (map_unit)).raw ());
 }
 }
