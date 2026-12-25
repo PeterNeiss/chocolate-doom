@@ -30,8 +30,9 @@ const area left = mul<area>(coarse{on.dy}, coarse{dx});
 - **Random values.** 100 million of them give the same results as the C code, the
   overflows and `abs (INT_MIN)` included. `FixedDiv (INT_MIN, 0)` divides by zero
   in the C code; here it is the smallest number.
-- **Speed.** `FixedMul` takes 1.3 ns (C: 0.6), `FixedDiv` 2.0 ns (1.9) and
-  `P_PointOnDivlineSide` 3.1 ns (4.0).
+- **Speed.** On random values `FixedMul` takes 0.7 ns and `FixedDiv` 2.2 ns, as in C,
+  `P_PointOnLineSide` 1.6 ns (C: 2.9), `P_PointOnDivlineSide` 1.4 ns (3.0) and
+  `P_InterceptVector` 3.4 ns (3.8).
 
 ## Build and compare
 
