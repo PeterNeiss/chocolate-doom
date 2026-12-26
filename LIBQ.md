@@ -36,7 +36,7 @@ const area left = mul<area>(coarse{on.dy}, coarse{dx});
 
 ## Build and compare
 
-It needs a libq newer than 0.15.0; `CMakeLists.txt` names the commit.
+It needs libq 0.16.0, which `CMakeLists.txt` fetches.
 
 GCC 16, CMake and SDL2:
 
