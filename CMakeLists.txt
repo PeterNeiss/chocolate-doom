@@ -41,7 +41,7 @@ if(ENABLE_LIBQ)
     FetchContent_Declare(
         libq
         GIT_REPOSITORY https://github.com/PeterNeiss/libq.git
-        GIT_TAG v0.18.0
+        GIT_TAG v0.19.0
     )
     set(LIBQ_BUILD_TESTS OFF)
     set(LIBQ_BUILD_EXAMPLES OFF)
